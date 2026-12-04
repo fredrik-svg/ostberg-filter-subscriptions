@@ -26,6 +26,7 @@ class OFS_Subscription_Dates {
 	public static function init() {
 		add_action( 'woocommerce_checkout_subscription_created', array( __CLASS__, 'on_subscription_created' ), 20, 2 );
 		add_filter( 'woocommerce_subscription_calculated_next_payment_date', array( __CLASS__, 'filter_next_payment' ), 20, 2 );
+		add_filter( 'wcs_recurring_cart_next_payment_date', array( __CLASS__, 'filter_cart_first_renewal' ), 20, 3 );
 		add_filter( 'wcs_renewal_order_created', array( __CLASS__, 'stamp_renewal_order' ), 20, 2 );
 		add_action( 'woocommerce_subscription_renewal_payment_complete', array( __CLASS__, 'on_renewal_paid' ), 20, 2 );
 	}
@@ -86,6 +87,35 @@ class OFS_Subscription_Dates {
 		$schedule = OFS_Settings::schedule();
 		$dispatch = $schedule->next_dispatch( self::now() );
 		return self::order_timestamp( $schedule, $dispatch );
+	}
+
+	/**
+	 * Show the right "First renewal" date in the cart and checkout. It is
+	 * also the date WooCommerce Subscriptions gives the new subscription.
+	 *
+	 * @param string     $date           GMT 'Y-m-d H:i:s' (or 0).
+	 * @param WC_Cart    $recurring_cart Recurring cart.
+	 * @param WC_Product $product        First product in the cart.
+	 * @return string
+	 */
+	public static function filter_cart_first_renewal( $date, $recurring_cart = null, $product = null ) {
+		if ( ! $date || ! $recurring_cart || ! OFS_Settings::category_id() ) {
+			return $date;
+		}
+		$ours = false;
+		$wait = false;
+		foreach ( $recurring_cart->get_cart() as $cart_item ) {
+			if ( ! empty( $cart_item['product_id'] ) && OFS_Settings::product_in_category( (int) $cart_item['product_id'] ) ) {
+				$ours = true;
+				$wait = $wait || OFS_First_Delivery::item_waits( $cart_item );
+			}
+		}
+		if ( ! $ours ) {
+			return $date;
+		}
+		$schedule = OFS_Settings::schedule();
+		$dispatch = $schedule->next_dispatch( self::now(), ! $wait );
+		return gmdate( 'Y-m-d H:i:s', self::order_timestamp( $schedule, $dispatch ) );
 	}
 
 	/**

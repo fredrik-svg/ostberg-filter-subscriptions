@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Östberg Filter Subscriptions
  * Description:       Filter subscriptions for the Norwegian B2C shop: two fixed dispatch dates per year, Kustom recurring payments via WooCommerce Subscriptions, and M3 orders via Genio M3 Order Sync.
- * Version:           0.4.0
+ * Version:           0.4.1
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            Genio
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFS_VERSION', '0.4.0' );
+define( 'OFS_VERSION', '0.4.1' );
 define( 'OFS_FILE', __FILE__ );
 define( 'OFS_DIR', plugin_dir_path( __FILE__ ) );
 
