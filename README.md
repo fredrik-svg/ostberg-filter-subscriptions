@@ -11,7 +11,7 @@ Arkitektur och spec: se Claude-dokumentet "Prenumerationsplugin för Östberg NO
 
 ## Status
 
-Version 0.2.0:
+Version 0.3.0:
 
 | Del | Status |
 | --- | --- |
@@ -21,6 +21,7 @@ Version 0.2.0:
 | Märkning av förnyelseordrar (`_ofs_subscription_id`, `_ofs_dispatch_date`) | Klar, ej testad |
 | Stoppa 0-ordrar till M3 | Klar, ej testad |
 | Uppdateringar från GitHub-releaser | Klar |
+| Svenska och norska översättningar (`languages/`, byggs med `python3 tools/translations.py`) | Klar |
 | Valet "första leverans nu", frakt i kassan | Nästa steg |
 | Mina sidor (hoppa över utskick, cutoff) | Nästa steg |
 | REST-API och webhooks för panelen | Nästa steg |
@@ -40,7 +41,7 @@ Version 0.2.0:
 ## Ny version
 
 1. Höj `Version:` i `ostberg-filter-subscriptions.php` och `OFS_VERSION`.
-2. Tagga och pusha: `git tag v0.2.0 && git push origin v0.2.0`.
+2. Tagga och pusha: `git tag v0.3.0 && git push origin v0.3.0`.
 3. GitHub Action **Release** bygger zip-filen (med `vendor/`) och skapar releasen.
 
 ## Utveckling
@@ -50,4 +51,4 @@ composer install
 vendor/bin/phpunit
 ```
 
-Texterna är på engelska i koden och översätts med text domain `ostberg-filter-subscriptions` (norska `nb_NO` och svenska `sv_SE` läggs i `languages/`).
+Texterna är på engelska i koden och översätts med text domain `ostberg-filter-subscriptions`. Lägg nya översättningar i `tools/translations.py` och kör `python3 tools/translations.py`, som bygger `.pot`, `.po`, `.mo` och `.l10n.php` för `sv_SE` och `nb_NO`.

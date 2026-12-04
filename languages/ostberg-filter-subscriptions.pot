@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Filter subscription: sign-up without first delivery, not sent to M3."
+msgstr ""
+
+msgid "Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions."
+msgstr ""
+
+msgid "Filter subscriptions"
+msgstr ""
+
+msgid "The two dispatch dates are the same. Subscriptions will then be delivered once a year."
+msgstr ""
+
+msgid "The change cutoff cannot be shorter than the order lead time. The cutoff was set to the lead time."
+msgstr ""
+
+msgid "— Select —"
+msgstr ""
+
+msgid "— None —"
+msgstr ""
+
+msgid "Which products"
+msgstr ""
+
+msgid "Products in the chosen category (and its subcategories) automatically get the choice \"Buy once\" or \"Subscribe\" on the product page, using the storewide subscription plans under WooCommerce > Settings > Subscriptions. Nothing needs to be set on each product."
+msgstr ""
+
+msgid "Subscription category"
+msgstr ""
+
+msgid "Only this category"
+msgstr ""
+
+msgid "Turn subscriptions off on all products outside the category, even if they were set up by hand."
+msgstr ""
+
+msgid "Dispatch dates"
+msgstr ""
+
+msgid "Subscriptions are delivered on two fixed dates every year. The renewal order is created and charged a few days before each dispatch date, so M3 and the warehouse have time."
+msgstr ""
+
+msgid "First dispatch date"
+msgstr ""
+
+msgid "Second dispatch date"
+msgstr ""
+
+msgid "Order lead time"
+msgstr ""
+
+msgid "days before the dispatch date the renewal order is created and charged."
+msgstr ""
+
+msgid "Change cutoff"
+msgstr ""
+
+msgid "days before the dispatch date customers can no longer change or skip the delivery."
+msgstr ""
+
+msgid "Minimum gap after first delivery"
+msgstr ""
+
+msgid "days. If the customer gets a delivery at checkout, the next fixed date is skipped when it is closer than this."
+msgstr ""
+
+msgid "Next dates"
+msgstr ""
+
+msgid "Shipping"
+msgstr ""
+
+msgid "Subscription shipping class"
+msgstr ""
+
+msgid "Use a class of its own (for example \"Abonnement\") and give it a price in the Norway shipping zone. Not applied automatically yet."
+msgstr ""
+
+msgid "Same date every year."
+msgstr ""
+
+msgid "An invalid dispatch date was ignored."
+msgstr ""
+
+msgid "Save valid dates to see the schedule."
+msgstr ""
+
+msgid "Dispatch"
+msgstr ""
+
+msgid "Changes lock"
+msgstr ""
+
+msgid "Order created and charged"
+msgstr ""
+
+msgid "Based on the saved settings and the shop time zone. A new subscription bought today gets the first row."
+msgstr ""
+
+msgid "Filter subscription: next dispatch set to %s."
+msgstr ""
+
+msgid "Östberg Filter Subscriptions requires: %s."
+msgstr ""
