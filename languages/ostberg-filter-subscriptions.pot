@@ -20,6 +20,45 @@ msgstr ""
 msgid "Filter subscription: sign-up without first delivery, not sent to M3."
 msgstr ""
 
+msgid "Filter deliveries"
+msgstr ""
+
+msgid "Next dispatch"
+msgstr ""
+
+msgid "Skipped"
+msgstr ""
+
+msgid "Last day for changes"
+msgstr ""
+
+msgid "Skip this delivery and get the next one on %s instead."
+msgstr ""
+
+msgid "Skip next delivery"
+msgstr ""
+
+msgid "Undo skip"
+msgstr ""
+
+msgid "The subscription could not be changed."
+msgstr ""
+
+msgid "Customer skipped the delivery on %1$s. Next dispatch %2$s."
+msgstr ""
+
+msgid "The delivery is skipped. Your next delivery is on %s."
+msgstr ""
+
+msgid "Customer undid the skip. Next dispatch %s."
+msgstr ""
+
+msgid "The skip is undone. Your next delivery is on %s."
+msgstr ""
+
+msgid "The last day for changes has passed."
+msgstr ""
+
 msgid "Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions."
 msgstr ""
 

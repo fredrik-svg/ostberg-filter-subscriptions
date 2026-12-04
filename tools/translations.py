@@ -12,6 +12,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAT = re.compile(r"(?:__|esc_html__|esc_html_e|esc_attr__|_e)\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'" + DOMAIN + "'")
 
 SV = {
+ 'Filter deliveries': 'Filterleveranser',
+ 'Next dispatch': 'Nästa utskick',
+ 'Skipped': 'Överhoppad',
+ 'Last day for changes': 'Sista dag för ändringar',
+ 'Skip this delivery and get the next one on %s instead.': 'Hoppa över den här leveransen och få nästa %s i stället.',
+ 'Skip next delivery': 'Hoppa över nästa leverans',
+ 'Undo skip': 'Ångra överhoppning',
+ 'The subscription could not be changed.': 'Prenumerationen kunde inte ändras.',
+ 'Customer skipped the delivery on %1$s. Next dispatch %2$s.': 'Kunden hoppade över leveransen %1$s. Nästa utskick %2$s.',
+ 'The delivery is skipped. Your next delivery is on %s.': 'Leveransen är överhoppad. Din nästa leverans är %s.',
+ 'Customer undid the skip. Next dispatch %s.': 'Kunden ångrade överhoppningen. Nästa utskick %s.',
+ 'The skip is undone. Your next delivery is on %s.': 'Överhoppningen är ångrad. Din nästa leverans är %s.',
+ 'The last day for changes has passed.': 'Sista dagen för ändringar har passerat.',
  'First delivery': 'Första leverans',
  'Send the first filter now. Next delivery %s.': 'Skicka första filtret nu. Nästa leverans %s.',
  'Wait for the next dispatch on %s. Nothing is charged today.': 'Vänta till nästa utskick %s. Inget debiteras i dag.',
@@ -55,6 +68,19 @@ SV = {
 }
 
 NB = {
+ 'Filter deliveries': 'Filterleveranser',
+ 'Next dispatch': 'Neste utsendelse',
+ 'Skipped': 'Hoppet over',
+ 'Last day for changes': 'Siste dag for endringer',
+ 'Skip this delivery and get the next one on %s instead.': 'Hopp over denne leveransen og få den neste %s i stedet.',
+ 'Skip next delivery': 'Hopp over neste levering',
+ 'Undo skip': 'Angre',
+ 'The subscription could not be changed.': 'Abonnementet kunne ikke endres.',
+ 'Customer skipped the delivery on %1$s. Next dispatch %2$s.': 'Kunden hoppet over leveransen %1$s. Neste utsendelse %2$s.',
+ 'The delivery is skipped. Your next delivery is on %s.': 'Leveransen er hoppet over. Din neste levering er %s.',
+ 'Customer undid the skip. Next dispatch %s.': 'Kunden angret. Neste utsendelse %s.',
+ 'The skip is undone. Your next delivery is on %s.': 'Endringen er angret. Din neste levering er %s.',
+ 'The last day for changes has passed.': 'Siste dag for endringer har passert.',
  'First delivery': 'Første levering',
  'Send the first filter now. Next delivery %s.': 'Send det første filteret nå. Neste levering %s.',
  'Wait for the next dispatch on %s. Nothing is charged today.': 'Vent til neste utsendelse %s. Ingenting belastes i dag.',
