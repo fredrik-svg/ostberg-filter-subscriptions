@@ -11,7 +11,7 @@ Arkitektur och spec: se Claude-dokumentet "Prenumerationsplugin för Östberg NO
 
 ## Status
 
-Version 0.3.0:
+Version 0.4.0:
 
 | Del | Status |
 | --- | --- |
@@ -22,21 +22,15 @@ Version 0.3.0:
 | Stoppa 0-ordrar till M3 | Klar, ej testad |
 | Uppdateringar från GitHub-releaser | Klar |
 | Svenska och norska översättningar (`languages/`, byggs med `python3 tools/translations.py`) | Klar |
-| Valet "första leverans nu", frakt i kassan | Nästa steg |
+| Valet "första leverans nu" eller "vänta till nästa utskick" på produktsidan (vänta = 0 kr och ingen frakt i första ordern, bara sparad betalning) | Klar, ej testad mot Kustom |
+| Egen frakt för prenumerationer | Nästa steg |
 | Mina sidor (hoppa över utskick, cutoff) | Nästa steg |
 | REST-API och webhooks för panelen | Nästa steg |
 
 ## Installation och uppdateringar
 
 1. Ladda ner `ostberg-filter-subscriptions.zip` från senaste [release](../../releases) och installera under Tillägg > Lägg till > Ladda upp.
-2. Lägg till en lästoken i `wp-config.php`, så att WordPress kan se nya versioner i det privata repot:
-
-   ```php
-   define( 'OFS_GITHUB_TOKEN', 'github_pat_...' );
-   ```
-
-   Skapa en *fine-grained token* på GitHub med bara **Contents: Read-only** för det här repot.
-3. Nya versioner visas sedan som en vanlig uppdatering under Tillägg.
+2. Nya versioner visas sedan som en vanlig uppdatering under Tillägg.
 
 ## Ny version
 

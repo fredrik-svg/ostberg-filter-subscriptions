@@ -2,6 +2,21 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "First delivery"
+msgstr ""
+
+msgid "Send the first filter now. Next delivery %s."
+msgstr ""
+
+msgid "Wait for the next dispatch on %s. Nothing is charged today."
+msgstr ""
+
+msgid "%s, charged then"
+msgstr ""
+
+msgid "A subscription that waits for the next dispatch cannot be ordered together with products that are sent now. Choose \"Send the first filter now\" on the subscription, or place two orders."
+msgstr ""
+
 msgid "Filter subscription: sign-up without first delivery, not sent to M3."
 msgstr ""
 
