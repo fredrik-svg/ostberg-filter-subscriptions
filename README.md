@@ -40,9 +40,9 @@ Version 0.3.0:
 
 ## Ny version
 
-1. Höj `Version:` i `ostberg-filter-subscriptions.php` och `OFS_VERSION`.
-2. Tagga och pusha: `git tag v0.3.0 && git push origin v0.3.0`.
-3. GitHub Action **Release** bygger zip-filen (med `vendor/`) och skapar releasen.
+1. Höj `Version:` i `ostberg-filter-subscriptions.php` och `OFS_VERSION` i en pull request.
+2. När den mergas till `main` bygger GitHub Action **Release** zip-filen (med `vendor/`) och skapar releasen `v<version>` automatiskt. Samma version släpps aldrig två gånger.
+3. Det går också att starta den för hand under Actions > Release > Run workflow.
 
 ## Utveckling
 
