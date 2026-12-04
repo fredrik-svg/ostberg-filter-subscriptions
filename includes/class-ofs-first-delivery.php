@@ -30,7 +30,8 @@ class OFS_First_Delivery {
 	public static function init() {
 		self::$waiting = new WeakMap();
 
-		add_action( 'woocommerce_before_add_to_cart_button', array( __CLASS__, 'render_field' ), 20 );
+		// After the subscription options of WooCommerce Subscriptions (priority 100).
+		add_action( 'woocommerce_before_add_to_cart_button', array( __CLASS__, 'render_field' ), 110 );
 		add_filter( 'woocommerce_add_cart_item_data', array( __CLASS__, 'add_cart_item_data' ), 20, 3 );
 		add_filter( 'woocommerce_get_item_data', array( __CLASS__, 'show_in_cart' ), 20, 2 );
 
@@ -88,7 +89,14 @@ class OFS_First_Delivery {
 		$selected  = isset( $_POST[ self::FIELD ] ) ? sanitize_key( wp_unslash( $_POST[ self::FIELD ] ) ) : self::NOW; // phpcs:ignore WordPress.Security.NonceVerification
 		$id        = absint( $product->get_id() );
 		?>
-		<fieldset class="ofs-first-delivery" data-product-id="<?php echo esc_attr( $id ); ?>" hidden>
+		<style>
+			/* Hidden while "One-time purchase" is chosen. Pure CSS, so it also works when themes or optimisation plugins delay scripts. */
+			form:has(input[name^="convert_to_sub_"][value="0"]:checked) .ofs-first-delivery { display: none; }
+			.ofs-first-delivery { border: 0; padding: 0; margin: 0 0 1em; }
+			.ofs-first-delivery legend { font-weight: 600; margin-bottom: .25em; }
+			.ofs-first-delivery label { display: block; margin: .25em 0; }
+		</style>
+		<fieldset class="ofs-first-delivery" data-product-id="<?php echo esc_attr( $id ); ?>">
 			<legend><?php esc_html_e( 'First delivery', 'ostberg-filter-subscriptions' ); ?></legend>
 			<label>
 				<input type="radio" name="<?php echo esc_attr( self::FIELD ); ?>" value="<?php echo esc_attr( self::NOW ); ?>" <?php checked( self::WAIT !== $selected ); ?> />
@@ -115,19 +123,6 @@ class OFS_First_Delivery {
 				?>
 			</label>
 		</fieldset>
-		<script>
-		( function () {
-			var box = document.querySelector( '.ofs-first-delivery[data-product-id="<?php echo esc_js( $id ); ?>"]' );
-			if ( ! box ) { return; }
-			var form = box.closest( 'form' ) || document;
-			function update() {
-				var picked = form.querySelector( 'input[name^="convert_to_sub_"]:checked' );
-				box.hidden = ! picked || ! picked.value || '0' === picked.value;
-			}
-			form.addEventListener( 'change', update );
-			update();
-		} )();
-		</script>
 		<?php
 	}
 
