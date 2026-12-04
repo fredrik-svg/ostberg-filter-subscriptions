@@ -1,0 +1,52 @@
+# Östberg Filter Subscriptions
+
+WordPress-plugin för filterprenumerationer i Östbergs norska B2C-butik (shop.ostberg.com/no).
+
+- Bygger på **WooCommerce Subscriptions**, som krävs.
+- Betalning med **Kustom Checkout** (återkommande token).
+- Utskick på **två fasta datum per år**. Förnyelseordern skapas och debiteras några dagar före varje utskicksdatum.
+- M3-ordrar skapas av den befintliga pluginen **Genio M3 Order Sync**. Den här pluginen stoppar bara 0-ordrar (start utan första leverans) via filtret `genio_m3os_order_in_scope`.
+
+Arkitektur och spec: se Claude-dokumentet "Prenumerationsplugin för Östberg NO – arkitektur och spec".
+
+## Status
+
+Version 0.1.0 är ett skelett:
+
+| Del | Status |
+| --- | --- |
+| Inställningar (kategori, två datum, ledtid, cutoff, minsta glapp, fraktklass) | Klar |
+| Fasta datum: nästa betalning sätts till orderdatum före nästa utskick | Klar, ej testad mot WooCommerce Subscriptions |
+| Märkning av förnyelseordrar (`_ofs_subscription_id`, `_ofs_dispatch_date`) | Klar, ej testad |
+| Stoppa 0-ordrar till M3 | Klar, ej testad |
+| Uppdateringar från GitHub-releaser | Klar |
+| Valet "första leverans nu", prenumerationsrabatt, frakt i kassan | Nästa steg |
+| Mina sidor (hoppa över utskick, cutoff) | Nästa steg |
+| REST-API och webhooks för panelen | Nästa steg |
+
+## Installation och uppdateringar
+
+1. Ladda ner `ostberg-filter-subscriptions.zip` från senaste [release](../../releases) och installera under Tillägg > Lägg till > Ladda upp.
+2. Lägg till en lästoken i `wp-config.php`, så att WordPress kan se nya versioner i det privata repot:
+
+   ```php
+   define( 'OFS_GITHUB_TOKEN', 'github_pat_...' );
+   ```
+
+   Skapa en *fine-grained token* på GitHub med bara **Contents: Read-only** för det här repot.
+3. Nya versioner visas sedan som en vanlig uppdatering under Tillägg.
+
+## Ny version
+
+1. Höj `Version:` i `ostberg-filter-subscriptions.php` och `OFS_VERSION`.
+2. Tagga och pusha: `git tag v0.2.0 && git push origin v0.2.0`.
+3. GitHub Action **Release** bygger zip-filen (med `vendor/`) och skapar releasen.
+
+## Utveckling
+
+```bash
+composer install
+vendor/bin/phpunit
+```
+
+Texterna är på engelska i koden och översätts med text domain `ostberg-filter-subscriptions` (norska `nb_NO` och svenska `sv_SE` läggs i `languages/`).
