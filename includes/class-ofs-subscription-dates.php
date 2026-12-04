@@ -35,13 +35,12 @@ class OFS_Subscription_Dates {
 	 * subscription category.
 	 */
 	public static function is_filter_subscription( $subscription ) : bool {
-		$category = OFS_Settings::category_id();
-		if ( ! $category || ! $subscription ) {
+		if ( ! OFS_Settings::category_id() || ! $subscription ) {
 			return false;
 		}
 		foreach ( $subscription->get_items() as $item ) {
 			$product_id = $item->get_product_id(); // Parent id for variations.
-			if ( $product_id && has_term( $category, 'product_cat', $product_id ) ) {
+			if ( $product_id && OFS_Settings::product_in_category( $product_id ) ) {
 				return true;
 			}
 		}

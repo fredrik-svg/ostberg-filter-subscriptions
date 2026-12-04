@@ -2,7 +2,7 @@
 
 WordPress-plugin för filterprenumerationer i Östbergs norska B2C-butik (shop.ostberg.com/no).
 
-- Bygger på **WooCommerce Subscriptions**, som krävs.
+- Bygger på **WooCommerce Subscriptions 9.0.1 eller senare**, som krävs. Rabatt och period sätts i WCS storewide-planer (WooCommerce > Inställningar > Prenumerationer).
 - Betalning med **Kustom Checkout** (återkommande token).
 - Utskick på **två fasta datum per år**. Förnyelseordern skapas och debiteras några dagar före varje utskicksdatum.
 - M3-ordrar skapas av den befintliga pluginen **Genio M3 Order Sync**. Den här pluginen stoppar bara 0-ordrar (start utan första leverans) via filtret `genio_m3os_order_in_scope`.
@@ -11,16 +11,17 @@ Arkitektur och spec: se Claude-dokumentet "Prenumerationsplugin för Östberg NO
 
 ## Status
 
-Version 0.1.0 är ett skelett:
+Version 0.2.0:
 
 | Del | Status |
 | --- | --- |
-| Inställningar (kategori, två datum, ledtid, cutoff, minsta glapp, fraktklass) | Klar |
+| Inställningar med datumväljare och förhandsvisning av nästa datum | Klar |
+| "Köp en gång" eller "Prenumerera" slås på automatiskt för produkter i kategorin (WCS 9.0.1+, storewide-planer), och av utanför den | Klar |
 | Fasta datum: nästa betalning sätts till orderdatum före nästa utskick | Klar, ej testad mot WooCommerce Subscriptions |
 | Märkning av förnyelseordrar (`_ofs_subscription_id`, `_ofs_dispatch_date`) | Klar, ej testad |
 | Stoppa 0-ordrar till M3 | Klar, ej testad |
 | Uppdateringar från GitHub-releaser | Klar |
-| Valet "första leverans nu", prenumerationsrabatt, frakt i kassan | Nästa steg |
+| Valet "första leverans nu", frakt i kassan | Nästa steg |
 | Mina sidor (hoppa över utskick, cutoff) | Nästa steg |
 | REST-API och webhooks för panelen | Nästa steg |
 

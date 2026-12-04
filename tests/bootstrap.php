@@ -3,3 +3,5 @@
 define( 'ABSPATH', __DIR__ . '/' );
 require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 require_once dirname( __DIR__ ) . '/includes/class-ofs-schedule.php';
+require_once dirname( __DIR__ ) . '/includes/class-ofs-settings.php';
+require_once dirname( __DIR__ ) . '/includes/class-ofs-purchase-options.php';
