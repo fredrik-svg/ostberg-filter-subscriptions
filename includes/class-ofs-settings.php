@@ -181,6 +181,29 @@ class OFS_Settings {
 				'type' => 'sectionend',
 				'id'   => 'ofs_shipping',
 			),
+			array(
+				'title' => __( 'Panel API', 'ostberg-filter-subscriptions' ),
+				'type'  => 'title',
+				'desc'  => sprintf(
+					/* translators: 1: REST URL, 2: header name */
+					__( 'The panel reads and changes subscriptions at %1$s with this key in the header %2$s. The panel key of Genio M3 Order Sync (X-M3OS-Panel-Key) also works.', 'ostberg-filter-subscriptions' ),
+					'<code>' . esc_html( rest_url( 'ostberg-subs/v1/' ) ) . '</code>',
+					'<code>X-OFS-Panel-Key</code>'
+				),
+				'id'    => 'ofs_panel',
+			),
+			array(
+				'title'             => __( 'API key', 'ostberg-filter-subscriptions' ),
+				'id'                => 'ofs_panel_api_key',
+				'type'              => 'text',
+				'css'               => 'min-width: 28em; font-family: monospace;',
+				'custom_attributes' => array( 'readonly' => 'readonly' ),
+				'desc'              => __( 'To get a new key, empty the database option ofs_panel_api_key; a new one is created on the next admin page.', 'ostberg-filter-subscriptions' ),
+			),
+			array(
+				'type' => 'sectionend',
+				'id'   => 'ofs_panel',
+			),
 		);
 	}
 

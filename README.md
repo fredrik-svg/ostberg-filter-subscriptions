@@ -11,7 +11,7 @@ Arkitektur och spec: se Claude-dokumentet "Prenumerationsplugin för Östberg NO
 
 ## Status
 
-Version 0.5.0:
+Version 0.6.0:
 
 | Del | Status |
 | --- | --- |
@@ -25,12 +25,26 @@ Version 0.5.0:
 | Valet "första leverans nu" eller "vänta till nästa utskick" på produktsidan (vänta = 0 kr och ingen frakt i första ordern, bara sparad betalning) | Klar, ej testad mot Kustom |
 | Egen frakt för prenumerationer | Nästa steg |
 | Mina sidor: nästa utskick, sista ändringsdag, hoppa över nästa leverans och ångra | Klar, ej testad |
-| REST-API och webhooks för panelen | Nästa steg |
+| REST-API för panelen (`ostberg-subs/v1`, se nedan) | Klar, ej testad |
+| Webhooks till panelen | Nästa steg |
 
 ## Installation och uppdateringar
 
 1. Ladda ner `ostberg-filter-subscriptions.zip` från senaste [release](../../releases) och installera under Tillägg > Lägg till > Ladda upp.
 2. Nya versioner visas sedan som en vanlig uppdatering under Tillägg.
+
+## REST-API för panelen
+
+Namespace `ostberg-subs/v1`, bara server-till-server (panelens edge function). Nyckel i headern `X-OFS-Panel-Key` (visas under WooCommerce > Inställningar > Filterprenumerationer > Panel-API), eller Genio M3 Order Syncs nyckel i `X-M3OS-Panel-Key`.
+
+| Metod | Sökväg | Vad |
+| --- | --- | --- |
+| GET | `/subscriptions?status=active&dispatch=2027-03-15&page=1&per_page=25` | Lista. Totalt antal i `X-WP-Total` och `X-WP-TotalPages`. |
+| GET | `/subscriptions/{id}` | En prenumeration med startorder och förnyelseordrar. |
+| POST | `/subscriptions/{id}/skip` | Hoppa över nästa leverans (fram till orderdatum). |
+| POST | `/subscriptions/{id}/undo-skip` | Ångra överhoppning. |
+| GET | `/dispatches` | De fyra nästa utskicken med antal prenumerationer, varor, summa och överhoppade. |
+| GET | `/settings` | Kategori, utskicksdatum, ledtid, sista ändringsdag. |
 
 ## Ny version
 

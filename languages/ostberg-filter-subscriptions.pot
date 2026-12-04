@@ -62,6 +62,12 @@ msgstr ""
 msgid "Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions."
 msgstr ""
 
+msgid "Skipped the delivery on %1$s from the panel. Next dispatch %2$s."
+msgstr ""
+
+msgid "Undid the skip from the panel. Next dispatch %s."
+msgstr ""
+
 msgid "Filter subscriptions"
 msgstr ""
 
@@ -132,6 +138,18 @@ msgid "Subscription shipping class"
 msgstr ""
 
 msgid "Use a class of its own (for example \"Abonnement\") and give it a price in the Norway shipping zone. Not applied automatically yet."
+msgstr ""
+
+msgid "Panel API"
+msgstr ""
+
+msgid "The panel reads and changes subscriptions at %1$s with this key in the header %2$s. The panel key of Genio M3 Order Sync (X-M3OS-Panel-Key) also works."
+msgstr ""
+
+msgid "API key"
+msgstr ""
+
+msgid "To get a new key, empty the database option ofs_panel_api_key; a new one is created on the next admin page."
 msgstr ""
 
 msgid "Same date every year."
