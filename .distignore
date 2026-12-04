@@ -1,0 +1,11 @@
+.git
+.github
+build
+tests
+phpunit.xml.dist
+.phpunit.cache
+.phpunit.result.cache
+.gitignore
+.distignore
+composer.lock
+tools

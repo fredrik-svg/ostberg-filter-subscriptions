@@ -1,0 +1,36 @@
+name: Release
+
+# Push a tag like v0.2.0 (matching "Version:" in the plugin header).
+# This builds ostberg-filter-subscriptions.zip with vendor/ included and
+# attaches it to a GitHub release. WordPress picks it up via Plugin Update Checker.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - name: Check version matches tag
+        run: |
+          header=$(grep -m1 -E '^\s*\*\s*Version:' ostberg-filter-subscriptions.php | awk '{print $NF}')
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$header" != "$tag" ]; then echo "Plugin header version $header does not match tag $tag"; exit 1; fi
+      - run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader
+      - name: Build zip
+        run: |
+          mkdir -p build/ostberg-filter-subscriptions
+          rsync -a --exclude-from=.distignore ./ build/ostberg-filter-subscriptions/
+          cd build && zip -qr ostberg-filter-subscriptions.zip ostberg-filter-subscriptions
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" build/ostberg-filter-subscriptions.zip --title "$GITHUB_REF_NAME" --generate-notes
