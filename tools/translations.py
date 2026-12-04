@@ -12,6 +12,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAT = re.compile(r"(?:__|esc_html__|esc_html_e|esc_attr__|_e)\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'" + DOMAIN + "'")
 
 SV = {
+ 'Panel API': 'Panel-API',
+ 'The panel reads and changes subscriptions at %1$s with this key in the header %2$s. The panel key of Genio M3 Order Sync (X-M3OS-Panel-Key) also works.': 'Panelen läser och ändrar prenumerationer på %1$s med den här nyckeln i headern %2$s. Panelnyckeln från Genio M3 Order Sync (X-M3OS-Panel-Key) fungerar också.',
+ 'API key': 'API-nyckel',
+ 'To get a new key, empty the database option ofs_panel_api_key; a new one is created on the next admin page.': 'För att få en ny nyckel, töm databasinställningen ofs_panel_api_key. En ny skapas när nästa adminsida laddas.',
+ 'Skipped the delivery on %1$s from the panel. Next dispatch %2$s.': 'Leveransen %1$s hoppades över från panelen. Nästa utskick %2$s.',
+ 'Undid the skip from the panel. Next dispatch %s.': 'Överhoppningen ångrades från panelen. Nästa utskick %s.',
  'Filter deliveries': 'Filterleveranser',
  'Next dispatch': 'Nästa utskick',
  'Skipped': 'Överhoppad',
@@ -68,6 +74,12 @@ SV = {
 }
 
 NB = {
+ 'Panel API': 'Panel-API',
+ 'The panel reads and changes subscriptions at %1$s with this key in the header %2$s. The panel key of Genio M3 Order Sync (X-M3OS-Panel-Key) also works.': 'Panelet leser og endrer abonnementer på %1$s med denne nøkkelen i headeren %2$s. Panelnøkkelen fra Genio M3 Order Sync (X-M3OS-Panel-Key) fungerer også.',
+ 'API key': 'API-nøkkel',
+ 'To get a new key, empty the database option ofs_panel_api_key; a new one is created on the next admin page.': 'For å få en ny nøkkel, tøm databaseinnstillingen ofs_panel_api_key. En ny lages når neste adminside lastes.',
+ 'Skipped the delivery on %1$s from the panel. Next dispatch %2$s.': 'Leveransen %1$s ble hoppet over fra panelet. Neste utsendelse %2$s.',
+ 'Undid the skip from the panel. Next dispatch %s.': 'Endringen ble angret fra panelet. Neste utsendelse %s.',
  'Filter deliveries': 'Filterleveranser',
  'Next dispatch': 'Neste utsendelse',
  'Skipped': 'Hoppet over',

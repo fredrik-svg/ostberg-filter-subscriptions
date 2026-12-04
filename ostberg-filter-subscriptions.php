@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Östberg Filter Subscriptions
  * Description:       Filter subscriptions for the Norwegian B2C shop: two fixed dispatch dates per year, Kustom recurring payments via WooCommerce Subscriptions, and M3 orders via Genio M3 Order Sync.
- * Version:           0.5.0
+ * Version:           0.6.0
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            Genio
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OFS_VERSION', '0.5.0' );
+define( 'OFS_VERSION', '0.6.0' );
 define( 'OFS_FILE', __FILE__ );
 define( 'OFS_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -26,6 +26,7 @@ require_once OFS_DIR . 'includes/class-ofs-purchase-options.php';
 require_once OFS_DIR . 'includes/class-ofs-subscription-dates.php';
 require_once OFS_DIR . 'includes/class-ofs-first-delivery.php';
 require_once OFS_DIR . 'includes/class-ofs-my-account.php';
+require_once OFS_DIR . 'includes/class-ofs-rest-api.php';
 require_once OFS_DIR . 'includes/class-ofs-m3-bridge.php';
 require_once OFS_DIR . 'includes/class-ofs-updater.php';
 
@@ -77,6 +78,7 @@ function ofs_init() {
 	OFS_Subscription_Dates::init();
 	OFS_First_Delivery::init();
 	OFS_My_Account::init();
+	OFS_Rest_Api::init();
 	OFS_M3_Bridge::init();
 }
 add_action( 'plugins_loaded', 'ofs_init', 20 );

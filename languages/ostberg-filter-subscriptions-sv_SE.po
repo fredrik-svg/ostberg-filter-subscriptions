@@ -64,6 +64,12 @@ msgstr "Sista dagen för ändringar har passerat."
 msgid "Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions."
 msgstr "Östberg Filter Subscriptions kräver WooCommerce Subscriptions %s eller senare för att erbjuda prenumeration på produkterna i prenumerationskategorin. Uppdatera WooCommerce Subscriptions."
 
+msgid "Skipped the delivery on %1$s from the panel. Next dispatch %2$s."
+msgstr "Leveransen %1$s hoppades över från panelen. Nästa utskick %2$s."
+
+msgid "Undid the skip from the panel. Next dispatch %s."
+msgstr "Överhoppningen ångrades från panelen. Nästa utskick %s."
+
 msgid "Filter subscriptions"
 msgstr "Filterprenumerationer"
 
@@ -135,6 +141,18 @@ msgstr "Fraktklass för prenumerationer"
 
 msgid "Use a class of its own (for example \"Abonnement\") and give it a price in the Norway shipping zone. Not applied automatically yet."
 msgstr "Använd en egen klass (till exempel \"Abonnement\") och ge den ett pris i fraktzonen Norge. Används inte automatiskt än."
+
+msgid "Panel API"
+msgstr "Panel-API"
+
+msgid "The panel reads and changes subscriptions at %1$s with this key in the header %2$s. The panel key of Genio M3 Order Sync (X-M3OS-Panel-Key) also works."
+msgstr "Panelen läser och ändrar prenumerationer på %1$s med den här nyckeln i headern %2$s. Panelnyckeln från Genio M3 Order Sync (X-M3OS-Panel-Key) fungerar också."
+
+msgid "API key"
+msgstr "API-nyckel"
+
+msgid "To get a new key, empty the database option ofs_panel_api_key; a new one is created on the next admin page."
+msgstr "För att få en ny nyckel, töm databasinställningen ofs_panel_api_key. En ny skapas när nästa adminsida laddas."
 
 msgid "Same date every year."
 msgstr "Samma datum varje år."

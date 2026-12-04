@@ -64,6 +64,12 @@ msgstr "Siste dag for endringer har passert."
 msgid "Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions."
 msgstr "Östberg Filter Subscriptions krever WooCommerce Subscriptions %s eller nyere for å tilby abonnement på produktene i abonnementskategorien. Oppdater WooCommerce Subscriptions."
 
+msgid "Skipped the delivery on %1$s from the panel. Next dispatch %2$s."
+msgstr "Leveransen %1$s ble hoppet over fra panelet. Neste utsendelse %2$s."
+
+msgid "Undid the skip from the panel. Next dispatch %s."
+msgstr "Endringen ble angret fra panelet. Neste utsendelse %s."
+
 msgid "Filter subscriptions"
 msgstr "Filterabonnement"
 
@@ -135,6 +141,18 @@ msgstr "Fraktklasse for abonnement"
 
 msgid "Use a class of its own (for example \"Abonnement\") and give it a price in the Norway shipping zone. Not applied automatically yet."
 msgstr "Bruk en egen klasse (for eksempel «Abonnement») og gi den en pris i fraktsonen Norge. Brukes ikke automatisk ennå."
+
+msgid "Panel API"
+msgstr "Panel-API"
+
+msgid "The panel reads and changes subscriptions at %1$s with this key in the header %2$s. The panel key of Genio M3 Order Sync (X-M3OS-Panel-Key) also works."
+msgstr "Panelet leser og endrer abonnementer på %1$s med denne nøkkelen i headeren %2$s. Panelnøkkelen fra Genio M3 Order Sync (X-M3OS-Panel-Key) fungerer også."
+
+msgid "API key"
+msgstr "API-nøkkel"
+
+msgid "To get a new key, empty the database option ofs_panel_api_key; a new one is created on the next admin page."
+msgstr "For å få en ny nøkkel, tøm databaseinnstillingen ofs_panel_api_key. En ny lages når neste adminside lastes."
 
 msgid "Same date every year."
 msgstr "Samme dato hvert år."
