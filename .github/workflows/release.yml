@@ -1,36 +1,74 @@
 name: Release
 
-# Push a tag like v0.2.0 (matching "Version:" in the plugin header).
-# This builds ostberg-filter-subscriptions.zip with vendor/ included and
-# attaches it to a GitHub release. WordPress picks it up via Plugin Update Checker.
+# A release is made automatically when main gets a new "Version:" in the
+# plugin header (for example after merging a pull request that bumps it).
+# It can also be started by hand under Actions > Release > Run workflow, or by
+# pushing a tag like v0.4.0.
+#
+# The job builds ostberg-filter-subscriptions.zip with vendor/ included and
+# attaches it to a GitHub release tagged v<version>. WordPress picks it up via
+# Plugin Update Checker.
 on:
   push:
+    branches: [main]
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+
+      - name: Read version
+        id: version
+        run: |
+          version=$(grep -m1 -E '^\s*\*\s*Version:' ostberg-filter-subscriptions.php | awk '{print $NF}')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$version" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match plugin version $version"; exit 1
+          fi
+
+      - name: Skip if this version is already released
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "Release ${{ steps.version.outputs.tag }} already exists, nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.exists.outputs.skip == 'false'
+        uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
           tools: composer
-      - name: Check version matches tag
-        run: |
-          header=$(grep -m1 -E '^\s*\*\s*Version:' ostberg-filter-subscriptions.php | awk '{print $NF}')
-          tag="${GITHUB_REF_NAME#v}"
-          if [ "$header" != "$tag" ]; then echo "Plugin header version $header does not match tag $tag"; exit 1; fi
-      - run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader
+
+      - if: steps.exists.outputs.skip == 'false'
+        run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader
+
       - name: Build zip
+        if: steps.exists.outputs.skip == 'false'
         run: |
           mkdir -p build/ostberg-filter-subscriptions
           rsync -a --exclude-from=.distignore ./ build/ostberg-filter-subscriptions/
           cd build && zip -qr ostberg-filter-subscriptions.zip ostberg-filter-subscriptions
+
       - name: Create release
+        if: steps.exists.outputs.skip == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" build/ostberg-filter-subscriptions.zip --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" build/ostberg-filter-subscriptions.zip \
+            --target "${GITHUB_SHA}" --title "${{ steps.version.outputs.tag }}" --generate-notes
