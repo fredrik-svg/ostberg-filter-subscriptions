@@ -19,6 +19,7 @@ class OFS_M3_Bridge {
 
 	public static function init() {
 		add_filter( 'genio_m3os_order_in_scope', array( __CLASS__, 'filter_in_scope' ), 10, 2 );
+		add_filter( 'woocommerce_payment_complete_order_status', array( __CLASS__, 'complete_without_shipment' ), 20, 3 );
 	}
 
 	/**
@@ -35,6 +36,23 @@ class OFS_M3_Bridge {
 			return false;
 		}
 		return $in_scope;
+	}
+
+	/**
+	 * A sign-up without first delivery has nothing to ship, so it goes
+	 * straight to "completed" instead of waiting in "processing".
+	 *
+	 * @param string   $status   Status after payment.
+	 * @param int      $order_id Order id.
+	 * @param WC_Order $order    Order.
+	 * @return string
+	 */
+	public static function complete_without_shipment( $status, $order_id, $order = null ) {
+		$order = $order instanceof WC_Order ? $order : wc_get_order( $order_id );
+		if ( 'processing' === $status && $order && self::is_no_shipment_order( $order ) ) {
+			return 'completed';
+		}
+		return $status;
 	}
 
 	public static function is_no_shipment_order( WC_Order $order ) : bool {
