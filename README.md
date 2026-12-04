@@ -11,7 +11,7 @@ Arkitektur och spec: se Claude-dokumentet "Prenumerationsplugin för Östberg NO
 
 ## Status
 
-Version 0.4.2:
+Version 0.5.0:
 
 | Del | Status |
 | --- | --- |
@@ -24,7 +24,7 @@ Version 0.4.2:
 | Svenska och norska översättningar (`languages/`, byggs med `python3 tools/translations.py`) | Klar |
 | Valet "första leverans nu" eller "vänta till nästa utskick" på produktsidan (vänta = 0 kr och ingen frakt i första ordern, bara sparad betalning) | Klar, ej testad mot Kustom |
 | Egen frakt för prenumerationer | Nästa steg |
-| Mina sidor (hoppa över utskick, cutoff) | Nästa steg |
+| Mina sidor: nästa utskick, sista ändringsdag, hoppa över nästa leverans och ångra | Klar, ej testad |
 | REST-API och webhooks för panelen | Nästa steg |
 
 ## Installation och uppdateringar

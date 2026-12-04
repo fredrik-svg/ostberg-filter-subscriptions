@@ -85,7 +85,8 @@ class OFS_Subscription_Dates {
 			return $next_payment;
 		}
 		$schedule = OFS_Settings::schedule();
-		$dispatch = $schedule->next_dispatch( self::now() );
+		// Keeps a later stored date, for example after the customer skipped a delivery.
+		$dispatch = OFS_My_Account::next_dispatch( $subscription, $schedule, self::now() );
 		return self::order_timestamp( $schedule, $dispatch );
 	}
 
@@ -150,7 +151,7 @@ class OFS_Subscription_Dates {
 		self::apply_dispatch( $subscription, $schedule->next_dispatch( self::now() ), $schedule );
 	}
 
-	protected static function apply_dispatch( $subscription, DateTimeImmutable $dispatch, OFS_Schedule $schedule ) {
+	public static function apply_dispatch( $subscription, DateTimeImmutable $dispatch, OFS_Schedule $schedule ) {
 		$subscription->update_meta_data( self::META_NEXT_DISPATCH, $dispatch->format( 'Y-m-d' ) );
 		$subscription->update_dates(
 			array( 'next_payment' => gmdate( 'Y-m-d H:i:s', self::order_timestamp( $schedule, $dispatch ) ) )

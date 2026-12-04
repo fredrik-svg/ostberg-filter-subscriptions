@@ -6,3 +6,4 @@ require_once dirname( __DIR__ ) . '/includes/class-ofs-schedule.php';
 require_once dirname( __DIR__ ) . '/includes/class-ofs-settings.php';
 require_once dirname( __DIR__ ) . '/includes/class-ofs-purchase-options.php';
 require_once dirname( __DIR__ ) . '/includes/class-ofs-first-delivery.php';
+require_once dirname( __DIR__ ) . '/includes/class-ofs-my-account.php';

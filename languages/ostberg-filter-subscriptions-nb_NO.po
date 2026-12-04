@@ -22,6 +22,45 @@ msgstr "Et abonnement som venter til neste utsendelse kan ikke bestilles sammen 
 msgid "Filter subscription: sign-up without first delivery, not sent to M3."
 msgstr "Filterabonnement: oppstart uten første levering, sendes ikke til M3."
 
+msgid "Filter deliveries"
+msgstr "Filterleveranser"
+
+msgid "Next dispatch"
+msgstr "Neste utsendelse"
+
+msgid "Skipped"
+msgstr "Hoppet over"
+
+msgid "Last day for changes"
+msgstr "Siste dag for endringer"
+
+msgid "Skip this delivery and get the next one on %s instead."
+msgstr "Hopp over denne leveransen og få den neste %s i stedet."
+
+msgid "Skip next delivery"
+msgstr "Hopp over neste levering"
+
+msgid "Undo skip"
+msgstr "Angre"
+
+msgid "The subscription could not be changed."
+msgstr "Abonnementet kunne ikke endres."
+
+msgid "Customer skipped the delivery on %1$s. Next dispatch %2$s."
+msgstr "Kunden hoppet over leveransen %1$s. Neste utsendelse %2$s."
+
+msgid "The delivery is skipped. Your next delivery is on %s."
+msgstr "Leveransen er hoppet over. Din neste levering er %s."
+
+msgid "Customer undid the skip. Next dispatch %s."
+msgstr "Kunden angret. Neste utsendelse %s."
+
+msgid "The skip is undone. Your next delivery is on %s."
+msgstr "Endringen er angret. Din neste levering er %s."
+
+msgid "The last day for changes has passed."
+msgstr "Siste dag for endringer har passert."
+
 msgid "Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions."
 msgstr "Östberg Filter Subscriptions krever WooCommerce Subscriptions %s eller nyere for å tilby abonnement på produktene i abonnementskategorien. Oppdater WooCommerce Subscriptions."
 
