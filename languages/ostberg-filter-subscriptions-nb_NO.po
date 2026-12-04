@@ -4,6 +4,21 @@ msgstr ""
 "Language: nb_NO\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "First delivery"
+msgstr "Første levering"
+
+msgid "Send the first filter now. Next delivery %s."
+msgstr "Send det første filteret nå. Neste levering %s."
+
+msgid "Wait for the next dispatch on %s. Nothing is charged today."
+msgstr "Vent til neste utsendelse %s. Ingenting belastes i dag."
+
+msgid "%s, charged then"
+msgstr "%s, belastes da"
+
+msgid "A subscription that waits for the next dispatch cannot be ordered together with products that are sent now. Choose \"Send the first filter now\" on the subscription, or place two orders."
+msgstr "Et abonnement som venter til neste utsendelse kan ikke bestilles sammen med varer som sendes nå. Velg «Send det første filteret nå» på abonnementet, eller legg inn to bestillinger."
+
 msgid "Filter subscription: sign-up without first delivery, not sent to M3."
 msgstr "Filterabonnement: oppstart uten første levering, sendes ikke til M3."
 

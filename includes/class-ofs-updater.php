@@ -2,12 +2,11 @@
 /**
  * Updates from GitHub releases via Plugin Update Checker.
  *
- * The repository is private, so the shop needs a read-only token. Put it in
- * wp-config.php, never in the database or the code:
+ * The repository is public, so no token is needed. If it is ever made
+ * private again, put a read-only token in wp-config.php (never in the
+ * database or the code):
  *
  *     define( 'OFS_GITHUB_TOKEN', 'github_pat_...' );
- *
- * Use a fine-grained token with "Contents: Read-only" on this repository only.
  *
  * @package Ostberg_Filter_Subscriptions
  */
