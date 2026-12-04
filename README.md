@@ -11,7 +11,7 @@ Arkitektur och spec: se Claude-dokumentet "Prenumerationsplugin för Östberg NO
 
 ## Status
 
-Version 0.4.0:
+Version 0.4.1:
 
 | Del | Status |
 | --- | --- |
