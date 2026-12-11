@@ -11,7 +11,7 @@ Arkitektur och spec: se Claude-dokumentet "Prenumerationsplugin för Östberg NO
 
 ## Status
 
-Version 0.6.0:
+Version 0.6.1:
 
 | Del | Status |
 | --- | --- |
@@ -23,7 +23,7 @@ Version 0.6.0:
 | Uppdateringar från GitHub-releaser | Klar |
 | Svenska och norska översättningar (`languages/`, byggs med `python3 tools/translations.py`) | Klar |
 | Valet "första leverans nu" eller "vänta till nästa utskick" på produktsidan (vänta = 0 kr och ingen frakt i första ordern, bara sparad betalning) | Klar, ej testad mot Kustom |
-| Egen frakt för prenumerationer | Nästa steg |
+| Frakt för prenumerationer: filtrets egen fraktklass räknas av fraktpluginet (Genio Frakt), både i första ordern och i förnyelseordrarna | Beslutat, ingen egen inställning |
 | Mina sidor: nästa utskick, sista ändringsdag, hoppa över nästa leverans och ångra | Klar, ej testad |
 | REST-API för panelen (`ostberg-subs/v1`, se nedan) | Klar, ej testad |
 | Webhooks till panelen | Nästa steg |

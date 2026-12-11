@@ -82,9 +82,6 @@ msgstr "Fristen for endringer kan ikke være kortere enn ledetiden for ordren. F
 msgid "— Select —"
 msgstr "— Velg —"
 
-msgid "— None —"
-msgstr "— Ingen —"
-
 msgid "Which products"
 msgstr "Hvilke produkter"
 
@@ -132,15 +129,6 @@ msgstr "dager. Får kunden en levering ved kjøp, hoppes neste faste dato over h
 
 msgid "Next dates"
 msgstr "Kommende datoer"
-
-msgid "Shipping"
-msgstr "Frakt"
-
-msgid "Subscription shipping class"
-msgstr "Fraktklasse for abonnement"
-
-msgid "Use a class of its own (for example \"Abonnement\") and give it a price in the Norway shipping zone. Not applied automatically yet."
-msgstr "Bruk en egen klasse (for eksempel «Abonnement») og gi den en pris i fraktsonen Norge. Brukes ikke automatisk ennå."
 
 msgid "Panel API"
 msgstr "Panel-API"
