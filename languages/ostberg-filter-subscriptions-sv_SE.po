@@ -19,8 +19,8 @@ msgstr "Så fungerar prenumerationen: du får nya filter två gånger per år, %
 msgid "%s, charged then"
 msgstr "%s, debiteras då"
 
-msgid "A subscription that waits for the next dispatch cannot be ordered together with products that are sent now. Choose \"Send the first filter now\" on the subscription, or place two orders."
-msgstr "En prenumeration som väntar till nästa utskick kan inte beställas tillsammans med varor som skickas nu. Välj \"Skicka första filtret nu\" på prenumerationen, eller lägg två ordrar."
+msgid "Filter subscription: %s waits for the next dispatch and was taken out of this order. It is shipped and charged with the renewal order."
+msgstr "Filterprenumeration: %s väntar till nästa utskick och togs bort ur den här ordern. Den skickas och debiteras med förnyelseordern."
 
 msgid "Filter subscription: sign-up without first delivery, not sent to M3."
 msgstr "Filterprenumeration: start utan första leverans, skickas inte till M3."

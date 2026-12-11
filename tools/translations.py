@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAT = re.compile(r"(?:__|esc_html__|esc_html_e|esc_attr__|_e)\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'" + DOMAIN + "'")
 
 SV = {
+ 'Filter subscription: %s waits for the next dispatch and was taken out of this order. It is shipped and charged with the renewal order.': 'Filterprenumeration: %s väntar till nästa utskick och togs bort ur den här ordern. Den skickas och debiteras med förnyelseordern.',
  'Send the first filter now. You pay for it today. Next charge %1$s, for the delivery on %2$s.': 'Skicka första filtret nu. Du betalar för det i dag. Nästa dragning %1$s, för leveransen %2$s.',
  'Wait for the dispatch on %1$s. Nothing is charged today; the first charge is on %2$s.': 'Vänta till utskicket %1$s. Inget dras i dag, första dragningen är %2$s.',
  'How the subscription works: you get new filters twice a year, on %s. The subscription price is charged automatically to your card a few days before each dispatch, never before. You can skip a delivery under My account.': 'Så fungerar prenumerationen: du får nya filter två gånger per år, %s. Prenumerationspriset dras automatiskt från ditt kort några dagar före varje utskick, aldrig tidigare. Du kan hoppa över en leverans under Mitt konto.',
@@ -43,7 +44,6 @@ SV = {
  'The last day for changes has passed.': 'Sista dagen för ändringar har passerat.',
  'First delivery': 'Första leverans',
  '%s, charged then': '%s, debiteras då',
- 'A subscription that waits for the next dispatch cannot be ordered together with products that are sent now. Choose "Send the first filter now" on the subscription, or place two orders.': 'En prenumeration som väntar till nästa utskick kan inte beställas tillsammans med varor som skickas nu. Välj "Skicka första filtret nu" på prenumerationen, eller lägg två ordrar.',
  'Filter subscription: sign-up without first delivery, not sent to M3.': 'Filterprenumeration: start utan första leverans, skickas inte till M3.',
  'Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions.': 'Östberg Filter Subscriptions kräver WooCommerce Subscriptions %s eller senare för att erbjuda prenumeration på produkterna i prenumerationskategorin. Uppdatera WooCommerce Subscriptions.',
  'Filter subscriptions': 'Filterprenumerationer',
@@ -78,6 +78,7 @@ SV = {
 }
 
 NB = {
+ 'Filter subscription: %s waits for the next dispatch and was taken out of this order. It is shipped and charged with the renewal order.': 'Filterabonnement: %s venter til neste utsendelse og ble tatt ut av denne ordren. Den sendes og belastes med fornyelsesordren.',
  'Send the first filter now. You pay for it today. Next charge %1$s, for the delivery on %2$s.': 'Send det første filteret nå. Du betaler for det i dag. Neste trekk %1$s, for leveransen %2$s.',
  'Wait for the dispatch on %1$s. Nothing is charged today; the first charge is on %2$s.': 'Vent til utsendelsen %1$s. Ingenting trekkes i dag, første trekk er %2$s.',
  'How the subscription works: you get new filters twice a year, on %s. The subscription price is charged automatically to your card a few days before each dispatch, never before. You can skip a delivery under My account.': 'Slik fungerer abonnementet: du får nye filtre to ganger i året, %s. Abonnementsprisen trekkes automatisk fra kortet ditt noen dager før hver utsendelse, aldri tidligere. Du kan hoppe over en levering under Min konto.',
@@ -109,7 +110,6 @@ NB = {
  'The last day for changes has passed.': 'Siste dag for endringer har passert.',
  'First delivery': 'Første levering',
  '%s, charged then': '%s, belastes da',
- 'A subscription that waits for the next dispatch cannot be ordered together with products that are sent now. Choose "Send the first filter now" on the subscription, or place two orders.': 'Et abonnement som venter til neste utsendelse kan ikke bestilles sammen med varer som sendes nå. Velg «Send det første filteret nå» på abonnementet, eller legg inn to bestillinger.',
  'Filter subscription: sign-up without first delivery, not sent to M3.': 'Filterabonnement: oppstart uten første levering, sendes ikke til M3.',
  'Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions.': 'Östberg Filter Subscriptions krever WooCommerce Subscriptions %s eller nyere for å tilby abonnement på produktene i abonnementskategorien. Oppdater WooCommerce Subscriptions.',
  'Filter subscriptions': 'Filterabonnement',
