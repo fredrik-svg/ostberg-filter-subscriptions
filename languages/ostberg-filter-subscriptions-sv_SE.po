@@ -7,11 +7,14 @@ msgstr ""
 msgid "First delivery"
 msgstr "Första leverans"
 
-msgid "Send the first filter now. Next delivery %s."
-msgstr "Skicka första filtret nu. Nästa leverans %s."
+msgid "Send the first filter now. You pay for it today. Next charge %1$s, for the delivery on %2$s."
+msgstr "Skicka första filtret nu. Du betalar för det i dag. Nästa dragning %1$s, för leveransen %2$s."
 
-msgid "Wait for the next dispatch on %s. Nothing is charged today."
-msgstr "Vänta till nästa utskick %s. Inget debiteras i dag."
+msgid "Wait for the dispatch on %1$s. Nothing is charged today; the first charge is on %2$s."
+msgstr "Vänta till utskicket %1$s. Inget dras i dag, första dragningen är %2$s."
+
+msgid "How the subscription works: you get new filters twice a year, on %s. The subscription price is charged automatically to your card a few days before each dispatch, never before. You can skip a delivery under My account."
+msgstr "Så fungerar prenumerationen: du får nya filter två gånger per år, %s. Prenumerationspriset dras automatiskt från ditt kort några dagar före varje utskick, aldrig tidigare. Du kan hoppa över en leverans under Mitt konto."
 
 msgid "%s, charged then"
 msgstr "%s, debiteras då"
@@ -60,6 +63,21 @@ msgstr "Överhoppningen är ångrad. Din nästa leverans är %s."
 
 msgid "The last day for changes has passed."
 msgstr "Sista dagen för ändringar har passerat."
+
+msgid "Paid today"
+msgstr "Betalas i dag"
+
+msgid "Then charged"
+msgstr "Dras sedan"
+
+msgid "%1$s on %2$s, for the delivery on %3$s. After that the same amount before each delivery on %4$s."
+msgstr "%1$s den %2$s, för leveransen %3$s. Därefter samma belopp före varje leverans %4$s."
+
+msgid "subscription, first delivery %1$s, charged %2$s"
+msgstr "prenumeration, första leverans %1$s, dras %2$s"
+
+msgid "subscription, next charge %s"
+msgstr "prenumeration, nästa dragning %s"
 
 msgid "Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions."
 msgstr "Östberg Filter Subscriptions kräver WooCommerce Subscriptions %s eller senare för att erbjuda prenumeration på produkterna i prenumerationskategorin. Uppdatera WooCommerce Subscriptions."
@@ -162,6 +180,12 @@ msgstr "Order skapas och debiteras"
 
 msgid "Based on the saved settings and the shop time zone. A new subscription bought today gets the first row."
 msgstr "Utifrån sparade inställningar och butikens tidszon. En prenumeration som köps i dag får första raden."
+
+msgid "F j"
+msgstr "j F"
+
+msgid "%1$s and %2$s"
+msgstr "%1$s och %2$s"
 
 msgid "Filter subscription: next dispatch set to %s."
 msgstr "Filterprenumeration: nästa utskick satt till %s."

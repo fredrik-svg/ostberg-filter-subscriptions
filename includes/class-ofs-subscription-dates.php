@@ -100,23 +100,41 @@ class OFS_Subscription_Dates {
 	 * @return string
 	 */
 	public static function filter_cart_first_renewal( $date, $recurring_cart = null, $product = null ) {
-		if ( ! $date || ! $recurring_cart || ! OFS_Settings::category_id() ) {
+		if ( ! $date || ! $recurring_cart ) {
 			return $date;
+		}
+		$dispatch = self::cart_first_dispatch( $recurring_cart );
+		if ( ! $dispatch ) {
+			return $date;
+		}
+		return gmdate( 'Y-m-d H:i:s', self::order_timestamp( OFS_Settings::schedule(), $dispatch ) );
+	}
+
+	/**
+	 * First fixed dispatch a (recurring) cart with filter subscriptions will
+	 * be charged for, or null if the cart has none. Honours the
+	 * first-delivery choice.
+	 *
+	 * @param WC_Cart $cart Cart or recurring cart.
+	 */
+	public static function cart_first_dispatch( $cart ) : ?DateTimeImmutable {
+		if ( ! OFS_Settings::category_id() || ! $cart ) {
+			return null;
 		}
 		$ours = false;
 		$wait = false;
-		foreach ( $recurring_cart->get_cart() as $cart_item ) {
+		foreach ( $cart->get_cart() as $cart_item ) {
 			if ( ! empty( $cart_item['product_id'] ) && OFS_Settings::product_in_category( (int) $cart_item['product_id'] ) ) {
 				$ours = true;
 				$wait = $wait || OFS_First_Delivery::item_waits( $cart_item );
 			}
 		}
-		if ( ! $ours ) {
-			return $date;
-		}
-		$schedule = OFS_Settings::schedule();
-		$dispatch = $schedule->next_dispatch( self::now(), ! $wait );
-		return gmdate( 'Y-m-d H:i:s', self::order_timestamp( $schedule, $dispatch ) );
+		return $ours ? OFS_Settings::schedule()->next_dispatch( self::now(), ! $wait ) : null;
+	}
+
+	/** Order (charge) date of a dispatch, as shop-time midnight. */
+	public static function charge_date( DateTimeImmutable $dispatch ) : DateTimeImmutable {
+		return OFS_Settings::schedule()->order_date_for( $dispatch );
 	}
 
 	/**

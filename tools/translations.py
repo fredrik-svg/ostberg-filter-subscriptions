@@ -12,6 +12,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAT = re.compile(r"(?:__|esc_html__|esc_html_e|esc_attr__|_e)\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'" + DOMAIN + "'")
 
 SV = {
+ 'Send the first filter now. You pay for it today. Next charge %1$s, for the delivery on %2$s.': 'Skicka första filtret nu. Du betalar för det i dag. Nästa dragning %1$s, för leveransen %2$s.',
+ 'Wait for the dispatch on %1$s. Nothing is charged today; the first charge is on %2$s.': 'Vänta till utskicket %1$s. Inget dras i dag, första dragningen är %2$s.',
+ 'How the subscription works: you get new filters twice a year, on %s. The subscription price is charged automatically to your card a few days before each dispatch, never before. You can skip a delivery under My account.': 'Så fungerar prenumerationen: du får nya filter två gånger per år, %s. Prenumerationspriset dras automatiskt från ditt kort några dagar före varje utskick, aldrig tidigare. Du kan hoppa över en leverans under Mitt konto.',
+ 'F j': 'j F',
+ '%1$s and %2$s': '%1$s och %2$s',
+ 'Paid today': 'Betalas i dag',
+ 'Then charged': 'Dras sedan',
+ '%1$s on %2$s, for the delivery on %3$s. After that the same amount before each delivery on %4$s.': '%1$s den %2$s, för leveransen %3$s. Därefter samma belopp före varje leverans %4$s.',
+ 'subscription, first delivery %1$s, charged %2$s': 'prenumeration, första leverans %1$s, dras %2$s',
+ 'subscription, next charge %s': 'prenumeration, nästa dragning %s',
  'Panel API': 'Panel-API',
  'The panel reads and changes subscriptions at %1$s with this key in the header %2$s. The panel key of Genio M3 Order Sync (X-M3OS-Panel-Key) also works.': 'Panelen läser och ändrar prenumerationer på %1$s med den här nyckeln i headern %2$s. Panelnyckeln från Genio M3 Order Sync (X-M3OS-Panel-Key) fungerar också.',
  'API key': 'API-nyckel',
@@ -32,8 +42,6 @@ SV = {
  'The skip is undone. Your next delivery is on %s.': 'Överhoppningen är ångrad. Din nästa leverans är %s.',
  'The last day for changes has passed.': 'Sista dagen för ändringar har passerat.',
  'First delivery': 'Första leverans',
- 'Send the first filter now. Next delivery %s.': 'Skicka första filtret nu. Nästa leverans %s.',
- 'Wait for the next dispatch on %s. Nothing is charged today.': 'Vänta till nästa utskick %s. Inget debiteras i dag.',
  '%s, charged then': '%s, debiteras då',
  'A subscription that waits for the next dispatch cannot be ordered together with products that are sent now. Choose "Send the first filter now" on the subscription, or place two orders.': 'En prenumeration som väntar till nästa utskick kan inte beställas tillsammans med varor som skickas nu. Välj "Skicka första filtret nu" på prenumerationen, eller lägg två ordrar.',
  'Filter subscription: sign-up without first delivery, not sent to M3.': 'Filterprenumeration: start utan första leverans, skickas inte till M3.',
@@ -70,6 +78,16 @@ SV = {
 }
 
 NB = {
+ 'Send the first filter now. You pay for it today. Next charge %1$s, for the delivery on %2$s.': 'Send det første filteret nå. Du betaler for det i dag. Neste trekk %1$s, for leveransen %2$s.',
+ 'Wait for the dispatch on %1$s. Nothing is charged today; the first charge is on %2$s.': 'Vent til utsendelsen %1$s. Ingenting trekkes i dag, første trekk er %2$s.',
+ 'How the subscription works: you get new filters twice a year, on %s. The subscription price is charged automatically to your card a few days before each dispatch, never before. You can skip a delivery under My account.': 'Slik fungerer abonnementet: du får nye filtre to ganger i året, %s. Abonnementsprisen trekkes automatisk fra kortet ditt noen dager før hver utsendelse, aldri tidligere. Du kan hoppe over en levering under Min konto.',
+ 'F j': 'j. F',
+ '%1$s and %2$s': '%1$s og %2$s',
+ 'Paid today': 'Betales i dag',
+ 'Then charged': 'Deretter trekkes',
+ '%1$s on %2$s, for the delivery on %3$s. After that the same amount before each delivery on %4$s.': '%1$s den %2$s, for leveransen %3$s. Deretter samme beløp før hver levering %4$s.',
+ 'subscription, first delivery %1$s, charged %2$s': 'abonnement, første levering %1$s, trekkes %2$s',
+ 'subscription, next charge %s': 'abonnement, neste trekk %s',
  'Panel API': 'Panel-API',
  'The panel reads and changes subscriptions at %1$s with this key in the header %2$s. The panel key of Genio M3 Order Sync (X-M3OS-Panel-Key) also works.': 'Panelet leser og endrer abonnementer på %1$s med denne nøkkelen i headeren %2$s. Panelnøkkelen fra Genio M3 Order Sync (X-M3OS-Panel-Key) fungerer også.',
  'API key': 'API-nøkkel',
@@ -90,8 +108,6 @@ NB = {
  'The skip is undone. Your next delivery is on %s.': 'Endringen er angret. Din neste levering er %s.',
  'The last day for changes has passed.': 'Siste dag for endringer har passert.',
  'First delivery': 'Første levering',
- 'Send the first filter now. Next delivery %s.': 'Send det første filteret nå. Neste levering %s.',
- 'Wait for the next dispatch on %s. Nothing is charged today.': 'Vent til neste utsendelse %s. Ingenting belastes i dag.',
  '%s, charged then': '%s, belastes da',
  'A subscription that waits for the next dispatch cannot be ordered together with products that are sent now. Choose "Send the first filter now" on the subscription, or place two orders.': 'Et abonnement som venter til neste utsendelse kan ikke bestilles sammen med varer som sendes nå. Velg «Send det første filteret nå» på abonnementet, eller legg inn to bestillinger.',
  'Filter subscription: sign-up without first delivery, not sent to M3.': 'Filterabonnement: oppstart uten første levering, sendes ikke til M3.',

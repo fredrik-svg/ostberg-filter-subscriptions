@@ -11,7 +11,7 @@ Arkitektur och spec: se Claude-dokumentet "Prenumerationsplugin för Östberg NO
 
 ## Status
 
-Version 0.6.1:
+Version 0.7.0:
 
 | Del | Status |
 | --- | --- |
@@ -20,6 +20,7 @@ Version 0.6.1:
 | Fasta datum: nästa betalning sätts till orderdatum före nästa utskick | Klar, ej testad mot WooCommerce Subscriptions |
 | Märkning av förnyelseordrar (`_ofs_subscription_id`, `_ofs_dispatch_date`) | Klar, ej testad |
 | Stoppa 0-ordrar till M3 | Klar, ej testad |
+| Tydlig betalningsinfo: "Betales i dag" och "Deretter trekkes" i kassan, förklaring på produktsidan, prenumerationsrad i Kustom, norska/svenska texter för WooCommerce Subscriptions | Klar, ej testad |
 | Uppdateringar från GitHub-releaser | Klar |
 | Svenska och norska översättningar (`languages/`, byggs med `python3 tools/translations.py`) | Klar |
 | Valet "första leverans nu" eller "vänta till nästa utskick" på produktsidan (vänta = 0 kr och ingen frakt i första ordern, bara sparad betalning) | Klar, ej testad mot Kustom |

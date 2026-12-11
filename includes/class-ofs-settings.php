@@ -346,6 +346,27 @@ class OFS_Settings {
 		<?php
 	}
 
+	/**
+	 * The two dispatch days as text in the shop language, e.g.
+	 * "15. mars og 15. september".
+	 */
+	public static function dispatch_month_days() : string {
+		$out = array();
+		foreach ( array( get_option( self::OPT_DATE_1, self::DEFAULTS[ self::OPT_DATE_1 ] ), get_option( self::OPT_DATE_2, self::DEFAULTS[ self::OPT_DATE_2 ] ) ) as $md ) {
+			$parts = self::split_month_day( (string) $md );
+			if ( $parts ) {
+				/* translators: date format for a day and month without year, see https://www.php.net/manual/datetime.format.php */
+				$out[] = date_i18n( __( 'F j', 'ostberg-filter-subscriptions' ), mktime( 12, 0, 0, $parts[0], $parts[1], 2001 ) );
+			}
+		}
+		$out = array_values( array_unique( $out ) );
+		if ( count( $out ) < 2 ) {
+			return (string) ( $out[0] ?? '' );
+		}
+		/* translators: 1: first date, 2: second date */
+		return sprintf( __( '%1$s and %2$s', 'ostberg-filter-subscriptions' ), $out[0], $out[1] );
+	}
+
 	public static function category_id() : int {
 		return (int) get_option( self::OPT_CATEGORY, 0 );
 	}

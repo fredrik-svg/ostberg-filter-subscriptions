@@ -86,6 +86,7 @@ class OFS_First_Delivery {
 		$schedule  = OFS_Settings::schedule();
 		$next_wait = $schedule->next_dispatch( $now );
 		$after_now = $schedule->next_dispatch( $now, true );
+		$dates     = OFS_Settings::dispatch_month_days();
 		$selected  = isset( $_POST[ self::FIELD ] ) ? sanitize_key( wp_unslash( $_POST[ self::FIELD ] ) ) : self::NOW; // phpcs:ignore WordPress.Security.NonceVerification
 		$id        = absint( $product->get_id() );
 		?>
@@ -95,6 +96,7 @@ class OFS_First_Delivery {
 			.ofs-first-delivery { border: 0; padding: 0; margin: 0 0 1em; }
 			.ofs-first-delivery legend { font-weight: 600; margin-bottom: .25em; }
 			.ofs-first-delivery label { display: block; margin: .25em 0; }
+			.ofs-first-delivery .ofs-how { margin: .75em 0 0; padding: .75em 1em; background: rgba(0,0,0,.04); border-radius: 4px; font-size: .95em; }
 		</style>
 		<fieldset class="ofs-first-delivery" data-product-id="<?php echo esc_attr( $id ); ?>">
 			<legend><?php esc_html_e( 'First delivery', 'ostberg-filter-subscriptions' ); ?></legend>
@@ -103,8 +105,9 @@ class OFS_First_Delivery {
 				<?php
 				echo esc_html(
 					sprintf(
-						/* translators: %s: date of the next delivery after the first one */
-						__( 'Send the first filter now. Next delivery %s.', 'ostberg-filter-subscriptions' ),
+						/* translators: 1: date of the next charge, 2: date of the next delivery */
+						__( 'Send the first filter now. You pay for it today. Next charge %1$s, for the delivery on %2$s.', 'ostberg-filter-subscriptions' ),
+						self::format_date( $schedule->order_date_for( $after_now ) ),
 						self::format_date( $after_now )
 					)
 				);
@@ -115,13 +118,25 @@ class OFS_First_Delivery {
 				<?php
 				echo esc_html(
 					sprintf(
-						/* translators: %s: date of the first delivery */
-						__( 'Wait for the next dispatch on %s. Nothing is charged today.', 'ostberg-filter-subscriptions' ),
-						self::format_date( $next_wait )
+						/* translators: 1: date of the first delivery, 2: date of the first charge */
+						__( 'Wait for the dispatch on %1$s. Nothing is charged today; the first charge is on %2$s.', 'ostberg-filter-subscriptions' ),
+						self::format_date( $next_wait ),
+						self::format_date( $schedule->order_date_for( $next_wait ) )
 					)
 				);
 				?>
 			</label>
+			<p class="ofs-how">
+				<?php
+				echo esc_html(
+					sprintf(
+						/* translators: %s: the fixed dispatch days, e.g. "15 March and 15 September" */
+						__( 'How the subscription works: you get new filters twice a year, on %s. The subscription price is charged automatically to your card a few days before each dispatch, never before. You can skip a delivery under My account.', 'ostberg-filter-subscriptions' ),
+						$dates
+					)
+				);
+				?>
+			</p>
 		</fieldset>
 		<?php
 	}
