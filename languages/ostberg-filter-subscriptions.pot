@@ -5,10 +5,13 @@ msgstr ""
 msgid "First delivery"
 msgstr ""
 
-msgid "Send the first filter now. Next delivery %s."
+msgid "Send the first filter now. You pay for it today. Next charge %1$s, for the delivery on %2$s."
 msgstr ""
 
-msgid "Wait for the next dispatch on %s. Nothing is charged today."
+msgid "Wait for the dispatch on %1$s. Nothing is charged today; the first charge is on %2$s."
+msgstr ""
+
+msgid "How the subscription works: you get new filters twice a year, on %s. The subscription price is charged automatically to your card a few days before each dispatch, never before. You can skip a delivery under My account."
 msgstr ""
 
 msgid "%s, charged then"
@@ -57,6 +60,21 @@ msgid "The skip is undone. Your next delivery is on %s."
 msgstr ""
 
 msgid "The last day for changes has passed."
+msgstr ""
+
+msgid "Paid today"
+msgstr ""
+
+msgid "Then charged"
+msgstr ""
+
+msgid "%1$s on %2$s, for the delivery on %3$s. After that the same amount before each delivery on %4$s."
+msgstr ""
+
+msgid "subscription, first delivery %1$s, charged %2$s"
+msgstr ""
+
+msgid "subscription, next charge %s"
 msgstr ""
 
 msgid "Östberg Filter Subscriptions needs WooCommerce Subscriptions %s or later to offer subscriptions on products in the subscription category. Please update WooCommerce Subscriptions."
@@ -159,6 +177,12 @@ msgid "Order created and charged"
 msgstr ""
 
 msgid "Based on the saved settings and the shop time zone. A new subscription bought today gets the first row."
+msgstr ""
+
+msgid "F j"
+msgstr ""
+
+msgid "%1$s and %2$s"
 msgstr ""
 
 msgid "Filter subscription: next dispatch set to %s."
