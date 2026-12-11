@@ -39,7 +39,8 @@ class OFS_First_Delivery {
 		add_filter( 'woocommerce_subscriptions_cart_get_price', array( __CLASS__, 'initial_price' ), 20, 2 );
 		add_filter( 'woocommerce_cart_shipping_packages', array( __CLASS__, 'initial_packages' ), 0 );
 
-		add_action( 'woocommerce_check_cart_items', array( __CLASS__, 'check_cart' ) );
+		add_action( 'woocommerce_checkout_order_processed', array( __CLASS__, 'detach_waiting_lines' ), 150 );
+		add_action( 'woocommerce_store_api_checkout_order_processed', array( __CLASS__, 'detach_waiting_lines' ), 150 );
 		add_action( 'woocommerce_checkout_create_order_line_item', array( __CLASS__, 'stamp_line_item' ), 20, 4 );
 		add_action( 'woocommerce_checkout_create_order', array( __CLASS__, 'stamp_order' ), 20 );
 	}
@@ -53,9 +54,9 @@ class OFS_First_Delivery {
 	}
 
 	/**
-	 * True if the cart has a waiting subscription together with anything
-	 * else that ships now. M3 cannot leave single lines out of an order, so
-	 * such an order would ship the waiting filter too.
+	 * True if the cart or order has a waiting subscription together with
+	 * anything else that ships now. Genio M3 Order Sync sends every line of
+	 * an order, so the waiting lines are then taken out of the order.
 	 *
 	 * @param array<int, array{wait: bool, ships: bool}> $items
 	 */
@@ -236,23 +237,48 @@ class OFS_First_Delivery {
 	/* Checkout                                                            */
 	/* ------------------------------------------------------------------ */
 
-	public static function check_cart() {
-		if ( ! WC()->cart ) {
+	/**
+	 * A subscription that waits can be bought together with products sent
+	 * now. Its line stays in the cart (and in Kustom) at 0 so the
+	 * subscription is created and the card saved, but it is taken out of
+	 * the order before the order goes to M3, so only the products sent now
+	 * are shipped. Runs after WooCommerce Subscriptions created the
+	 * subscriptions from the cart (priority 100).
+	 *
+	 * @param int|WC_Order $order_id Order id or order.
+	 */
+	public static function detach_waiting_lines( $order_id ) {
+		$order = $order_id instanceof WC_Order ? $order_id : wc_get_order( $order_id );
+		if ( ! $order ) {
 			return;
 		}
 		$items = array();
-		foreach ( WC()->cart->get_cart() as $cart_item ) {
-			$items[] = array(
-				'wait'  => self::item_waits( $cart_item ),
-				'ships' => $cart_item['data'] instanceof WC_Product && $cart_item['data']->needs_shipping(),
+		foreach ( $order->get_items() as $item_id => $item ) {
+			$product           = $item->get_product();
+			$items[ $item_id ] = array(
+				'wait'  => self::WAIT === $item->get_meta( self::ITEM_META ),
+				'ships' => $product && $product->needs_shipping(),
+				'name'  => $item->get_name(),
 			);
 		}
-		if ( self::has_conflict( $items ) ) {
-			wc_add_notice(
-				__( 'A subscription that waits for the next dispatch cannot be ordered together with products that are sent now. Choose "Send the first filter now" on the subscription, or place two orders.', 'ostberg-filter-subscriptions' ),
-				'error'
-			);
+		if ( ! self::has_conflict( $items ) ) {
+			return; // Only waiting items (a 0-order) or none: nothing to take out.
 		}
+		$names = array();
+		foreach ( $items as $item_id => $item ) {
+			if ( $item['wait'] ) {
+				$order->remove_item( $item_id );
+				$names[] = $item['name'];
+			}
+		}
+		$order->add_order_note(
+			sprintf(
+				/* translators: %s: product names */
+				__( 'Filter subscription: %s waits for the next dispatch and was taken out of this order. It is shipped and charged with the renewal order.', 'ostberg-filter-subscriptions' ),
+				implode( ', ', $names )
+			)
+		);
+		$order->save();
 	}
 
 	public static function stamp_line_item( $item, $cart_item_key, $values, $order ) {

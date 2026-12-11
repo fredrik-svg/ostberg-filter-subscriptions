@@ -19,8 +19,8 @@ msgstr "Slik fungerer abonnementet: du får nye filtre to ganger i året, %s. Ab
 msgid "%s, charged then"
 msgstr "%s, belastes da"
 
-msgid "A subscription that waits for the next dispatch cannot be ordered together with products that are sent now. Choose \"Send the first filter now\" on the subscription, or place two orders."
-msgstr "Et abonnement som venter til neste utsendelse kan ikke bestilles sammen med varer som sendes nå. Velg «Send det første filteret nå» på abonnementet, eller legg inn to bestillinger."
+msgid "Filter subscription: %s waits for the next dispatch and was taken out of this order. It is shipped and charged with the renewal order."
+msgstr "Filterabonnement: %s venter til neste utsendelse og ble tatt ut av denne ordren. Den sendes og belastes med fornyelsesordren."
 
 msgid "Filter subscription: sign-up without first delivery, not sent to M3."
 msgstr "Filterabonnement: oppstart uten første levering, sendes ikke til M3."
