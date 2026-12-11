@@ -24,7 +24,6 @@ class OFS_Settings {
 	const OPT_CUTOFF_DAYS    = 'ofs_cutoff_days';
 	const OPT_LEAD_DAYS      = 'ofs_order_lead_days';
 	const OPT_MIN_GAP_DAYS   = 'ofs_min_gap_days';
-	const OPT_SHIPPING_CLASS = 'ofs_shipping_class_id';
 
 	const DEFAULTS = array(
 		self::OPT_RESTRICT     => 'yes',
@@ -79,11 +78,6 @@ class OFS_Settings {
 		$categories = array( '' => __( '— Select —', 'ostberg-filter-subscriptions' ) );
 		foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) ) as $term ) {
 			$categories[ $term->term_id ] = sprintf( '%s (%d)', $term->name, $term->count );
-		}
-
-		$shipping_classes = array( '' => __( '— None —', 'ostberg-filter-subscriptions' ) );
-		foreach ( WC()->shipping()->get_shipping_classes() as $class ) {
-			$shipping_classes[ $class->term_id ] = $class->name;
 		}
 
 		return array(
@@ -164,22 +158,6 @@ class OFS_Settings {
 			array(
 				'type' => 'sectionend',
 				'id'   => 'ofs_dates',
-			),
-			array(
-				'title' => __( 'Shipping', 'ostberg-filter-subscriptions' ),
-				'type'  => 'title',
-				'id'    => 'ofs_shipping',
-			),
-			array(
-				'title'   => __( 'Subscription shipping class', 'ostberg-filter-subscriptions' ),
-				'id'      => self::OPT_SHIPPING_CLASS,
-				'type'    => 'select',
-				'options' => $shipping_classes,
-				'desc'    => __( 'Use a class of its own (for example "Abonnement") and give it a price in the Norway shipping zone. Not applied automatically yet.', 'ostberg-filter-subscriptions' ),
-			),
-			array(
-				'type' => 'sectionend',
-				'id'   => 'ofs_shipping',
 			),
 			array(
 				'title' => __( 'Panel API', 'ostberg-filter-subscriptions' ),
